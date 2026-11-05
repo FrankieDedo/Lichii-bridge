@@ -18,6 +18,7 @@
 #include <QPointer>
 #include <QMessageBox>
 #include <QFutureWatcher>
+#include <QPointer>
 #include <QPushButton>
 #include <QSet>
 #include <QTimer>
@@ -160,6 +161,9 @@ namespace Spotlight {
 class Launcher;
 class RunningTitleBar;
 } // namespace Spotlight
+namespace EBridge {
+class BridgeService;
+}
 
 enum class EmulatedDirectoryTarget {
     NAND,
@@ -576,6 +580,19 @@ private:
     std::unique_ptr<DiscordRPC::DiscordInterface> discord_rpc;
     std::unique_ptr<PlayTime::PlayTimeManager> play_time_manager;
     std::shared_ptr<InputCommon::InputSubsystem> input_subsystem;
+
+    void StartEBridge();
+    void UpdateEBridgeGames();
+    // Tells the console what the emulator is doing (loading screen). A non-empty
+    // path changes the game the status refers to.
+    void SetEBridgeStatus(int state, u32 value, u32 total, const char* text,
+                          const QString& path = {});
+    std::string ebridge_game_name;
+#ifdef YUZU_EBRIDGE
+    void OnEBridgeEvent(int event, const QString& detail);
+    std::unique_ptr<EBridge::BridgeService> ebridge;
+    QPointer<QMessageBox> ebridge_pin_box;
+#endif
 
 #ifdef ENABLE_UPDATE_CHECKER
     QFuture<UpdateChecker::CheckResult> update_future;

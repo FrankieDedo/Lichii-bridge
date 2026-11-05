@@ -54,6 +54,8 @@ add_library(
     nx2_sampler.h
     dynamic_library.cpp
     dynamic_library.h
+    ebridge_hooks.cpp
+    ebridge_hooks.h
     elf.h
     error.cpp
     error.h
