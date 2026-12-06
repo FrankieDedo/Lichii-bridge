@@ -50,7 +50,7 @@ enum class Event {
 };
 
 struct HostConfig {
-    std::string name = "Eglantine";
+    std::string name = "SwitchEmuBridge";
     uint16_t port = 52141;              // TCP control + UDP stream
     bool discovery = true;              // answer LAN broadcast on 52140
     std::string state_file = "ebridge_paired.txt";  // paired consoles
