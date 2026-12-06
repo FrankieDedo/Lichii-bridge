@@ -952,10 +952,10 @@ void MainWindow::StartEBridge() {
                              "/ebridge_paired.txt";
     std::string error;
     if (ebridge->Start(host_config, &error)) {
-        LOG_INFO(Frontend, "Eglantine Bridge listening on port {}", host_config.port);
+        LOG_INFO(Frontend, "SwitchEmuBridge listening on port {}", host_config.port);
         SetEBridgeStatus(EB_STATUS_IDLE, 0, 0, "No game is running on the PC");
     } else {
-        LOG_WARNING(Frontend, "Eglantine Bridge could not start: {}", error);
+        LOG_WARNING(Frontend, "SwitchEmuBridge could not start: {}", error);
         ebridge.reset();
     }
 }
@@ -1047,7 +1047,7 @@ void MainWindow::OnEBridgeEvent(int event, const QString& detail) {
             ebridge_pin_box->close();
         }
         ebridge_pin_box = new QMessageBox(
-            QMessageBox::Information, tr("Eglantine Bridge"),
+            QMessageBox::Information, tr("SwitchEmuBridge"),
             tr("A Nintendo Switch wants to connect.\nEnter this PIN on the console:\n\n%1")
                 .arg(detail),
             QMessageBox::Ok, this);
@@ -1059,16 +1059,16 @@ void MainWindow::OnEBridgeEvent(int event, const QString& detail) {
         if (ebridge_pin_box) {
             ebridge_pin_box->close();
         }
-        LOG_INFO(Frontend, "Eglantine Bridge: {} connected", detail.toStdString());
-        statusBar()->showMessage(tr("Eglantine Bridge: %1 connected").arg(detail), 8000);
+        LOG_INFO(Frontend, "SwitchEmuBridge: {} connected", detail.toStdString());
+        statusBar()->showMessage(tr("SwitchEmuBridge: %1 connected").arg(detail), 8000);
         break;
     case ebridge::Event::Disconnected:
-        LOG_INFO(Frontend, "Eglantine Bridge: disconnected ({})", detail.toStdString());
-        statusBar()->showMessage(tr("Eglantine Bridge: console disconnected (%1)").arg(detail),
+        LOG_INFO(Frontend, "SwitchEmuBridge: disconnected ({})", detail.toStdString());
+        statusBar()->showMessage(tr("SwitchEmuBridge: console disconnected (%1)").arg(detail),
                                  8000);
         break;
     case ebridge::Event::Log:
-        LOG_INFO(Frontend, "Eglantine Bridge: {}", detail.toStdString());
+        LOG_INFO(Frontend, "SwitchEmuBridge: {}", detail.toStdString());
         break;
     }
 }

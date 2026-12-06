@@ -1,5 +1,5 @@
 /*
- * Eglantine Bridge - wire protocol (version 1)
+ * SwitchEmuBridge - wire protocol (version 1)
  *
  * Shared by the Switch client (C, libnx) and the PC host (C++, inside Eglantine).
  * All multi-byte fields are little-endian (both ARM64 Switch and x86-64 PC are LE).

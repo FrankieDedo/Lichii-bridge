@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright 2026 Eden Emulator Project
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Eglantine Bridge host library: discovery, pairing, controls in; H.264 video,
+# SwitchEmuBridge host library: discovery, pairing, controls in; H.264 video,
 # Opus audio and rumble out to the Nintendo Switch 1 app (switch-client).
 # Video: FFmpeg's H.264 encoders (x264, NVENC, QSV, AMF) when the FFmpeg has them, and on
 # Windows Media Foundation, which also covers the decode-only bundled FFmpeg.
@@ -44,7 +44,7 @@ elseif (PKG_CONFIG_FOUND)
     endif()
 endif()
 if (NOT WIN32 AND NOT DEFINED FFmpeg_LIBRARIES AND NOT EBRIDGE_FFMPEG_FOUND)
-    message(WARNING "Eglantine Bridge: FFmpeg not found, streaming without video")
+    message(WARNING "SwitchEmuBridge: FFmpeg not found, streaming without video")
 endif()
 
 if (TARGET Opus::opus)
@@ -58,5 +58,5 @@ elseif (PKG_CONFIG_FOUND)
     endif()
 endif()
 if (NOT TARGET Opus::opus AND NOT EBRIDGE_OPUS_FOUND)
-    message(WARNING "Eglantine Bridge: Opus not found, streaming without audio")
+    message(WARNING "SwitchEmuBridge: Opus not found, streaming without audio")
 endif()

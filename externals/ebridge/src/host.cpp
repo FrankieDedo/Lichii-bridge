@@ -1,4 +1,4 @@
-// Eglantine Bridge - PC host implementation (protocol v1).
+// SwitchEmuBridge - PC host implementation (protocol v1).
 #include "ebridge/host.h"
 
 #include <algorithm>

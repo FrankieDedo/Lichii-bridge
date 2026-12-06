@@ -1,4 +1,4 @@
-// Eglantine Bridge - PC host library.
+// SwitchEmuBridge - PC host library.
 // Discovery, pairing, input in; video, audio and rumble out.
 #pragma once
 

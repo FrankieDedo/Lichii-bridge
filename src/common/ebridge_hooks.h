@@ -8,7 +8,7 @@
 
 #include "common/common_types.h"
 
-// Taps for Eglantine Bridge (streaming to a Nintendo Switch 1 over the network).
+// Taps for SwitchEmuBridge (streaming to a Nintendo Switch 1 over the network).
 // The frontend installs the sinks; the renderer, audio and HID code feed them.
 // Each Wants*() is a cheap atomic check so the hot paths cost nothing while off.
 namespace Common::EBridge {

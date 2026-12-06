@@ -21,7 +21,7 @@ class InputSubsystem;
 
 namespace EBridge {
 
-// Eglantine Bridge: plays the running game on a Nintendo Switch 1 over the network.
+// SwitchEmuBridge: plays the running game on a Nintendo Switch 1 over the network.
 // The console app (switch-client) sends its controls, which drive the emulated
 // player 1 and handheld controllers through the virtual gamepad; the renderer,
 // audio and vibration taps (common/ebridge_hooks.h) send video, sound and rumble back.

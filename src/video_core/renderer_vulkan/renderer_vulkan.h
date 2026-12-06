@@ -162,7 +162,7 @@ private:
 
     // DrawToFrame recreates the image when the layout size or format changes.
     Frame screenshot_frame{};
-    // Eglantine Bridge: the picture is drawn into bridge_frame and copied to one of a
+    // SwitchEmuBridge: the picture is drawn into bridge_frame and copied to one of a
     // few readback buffers; a buffer is read on a later frame, once the GPU is done
     // with it, so streaming never waits for the GPU.
     struct BridgeSlot {
